@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin ordini — photodin</title>
+  <style>
+    :root { --bg:#0f1115; --card:#171a21; --line:#262b36; --txt:#e7e9ee; --mut:#9aa3b2; --accent:#5b8cff; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--txt); }
+    header { display:flex; align-items:center; gap:14px; padding:16px 20px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); }
+    h1 { font-size:16px; margin:0; }
+    .count { color:var(--mut); }
+    .spacer { flex:1; }
+    button, select { background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:7px 12px; font-size:13px; cursor:pointer; }
+    button:hover { border-color:var(--accent); }
+    main { padding:16px 20px; }
+    .wrap { overflow:auto; border:1px solid var(--line); border-radius:10px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); white-space:nowrap; }
+    th { color:var(--mut); font-weight:600; position:sticky; top:0; background:var(--card); }
+    tr:hover td { background:#1b1f28; }
+    .pill { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:600; }
+    .s-awaiting_payment { background:#3a2f12; color:#f0c66b; }
+    .s-paid { background:#123a2a; color:#5fd0a0; }
+    .s-training { background:#13294a; color:#7bb0ff; }
+    .s-generating { background:#13294a; color:#7bb0ff; }
+    .s-lora_ready { background:#2a1a48; color:#c39bff; }
+    .s-completed { background:#103a16; color:#74e08a; }
+    .s-review { background:#3a1212; color:#ff8b8b; }
+    .s-expired, .s-cleaned { background:#23262e; color:#8a93a3; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .mut { color:var(--mut); }
+    .empty { padding:40px; text-align:center; color:var(--mut); }
+    code { background:#23262e; padding:1px 6px; border-radius:6px; font-size:12px; }
+    tbody tr { cursor:pointer; }
+    /* modale dettaglio ordine */
+    .overlay { position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; align-items:flex-start; justify-content:center; padding:30px 16px; overflow:auto; z-index:50; }
+    .overlay.open { display:flex; }
+    .modal { background:var(--card); border:1px solid var(--line); border-radius:12px; width:100%; max-width:880px; }
+    .modal h2 { font-size:15px; margin:0; }
+    .modal-head { display:flex; align-items:center; gap:12px; padding:16px 20px; border-bottom:1px solid var(--line); }
+    .modal-body { padding:18px 20px; }
+    .close { margin-left:auto; }
+    .meta { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px 22px; margin-bottom:18px; }
+    .meta div { font-size:13px; }
+    .meta .k { color:var(--mut); display:block; font-size:11px; text-transform:uppercase; letter-spacing:.04em; margin-bottom:2px; }
+    .sec-title { font-size:12px; color:var(--mut); text-transform:uppercase; letter-spacing:.04em; margin:18px 0 8px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:8px; }
+    .grid img { width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:8px; border:1px solid var(--line); background:#0c0e12; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Ordini photodin</h1>
+    <span class="count" id="count">…</span>
+    <div class="spacer"></div>
+    <select id="filter" aria-label="Filtra per stato">
+      <option value="">Tutti gli stati</option>
+      <option value="awaiting_payment">Da pagare</option>
+      <option value="paid">Pagati</option>
+      <option value="training">In training</option>
+      <option value="generating">In generazione</option>
+      <option value="lora_ready">LoRA pronto</option>
+      <option value="completed">Completati</option>
+      <option value="review">Da rivedere</option>
+      <option value="expired">Scaduti</option>
+    </select>
+    <button id="refresh">Aggiorna</button>
+  </header>
+  <main>
+    <div class="wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Creato</th><th>Ordine</th><th>Pacchetto</th><th>Stato</th>
+            <th>Email</th><th>Foto</th><th>Avanz.</th><th>Motore</th>
+            <th>LoRA</th><th>Consegna</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>Nessun ordine.</div>
+    </div>
+  </main>
+
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="m-title">Ordine</h2>
+        <button class="close" id="m-close">Chiudi</button>
+      </div>
+      <div class="modal-body" id="m-body">…</div>
+    </div>
+  </div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

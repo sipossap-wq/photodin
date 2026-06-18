@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crea le tue foto — Photodin</title>
+<style>
+  :root{--blu:#0f2a4a;--accent:#2f7df6;--accent-2:#19c0a3;--ink:#16202e;--muted:#5b6b80;--soft:#f4f7fb;--line:#e2e9f2}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--soft);line-height:1.6}
+  .top{background:#fff;border-bottom:1px solid var(--line)}
+  .top .in{max-width:760px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:10px}
+  .top .back{width:30px;font-size:24px;line-height:1;color:var(--blu);cursor:pointer;text-decoration:none}
+  .top .back:hover{color:var(--accent)}
+  .top .brand{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:20px;color:var(--blu);cursor:pointer}
+  .top .spacer{width:30px}
+  .dot{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center}
+  .dot svg{width:17px;height:17px;fill:#fff}
+  .wrap{max-width:760px;margin:0 auto;padding:30px 20px 60px}
+  h1{color:var(--blu);font-size:28px;margin-bottom:6px}
+  .sub{color:var(--muted);margin-bottom:26px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px}
+  label{display:block;font-weight:600;font-size:14px;margin:14px 0 7px;color:var(--blu)}
+  input,select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;font-size:15px;outline:none}
+  input:focus,select:focus{border-color:var(--accent)}
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+  .plan{border:2px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;transition:.15s}
+  .plan.sel{border-color:var(--accent);background:#f5f9ff}
+  .plan .nm{font-weight:700;color:var(--blu)}
+  .plan .pr{font-size:22px;font-weight:800;color:var(--blu);margin:4px 0}
+  .plan .ds{font-size:12.5px;color:var(--muted)}
+  .drop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted);font-size:14px}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px;padding:14px 24px;border-radius:999px;cursor:pointer;border:none;width:100%}
+  .b-primary{background:var(--accent);color:#fff}
+  .b-dev{background:var(--accent-2);color:#fff}
+  .btn+.btn{margin-top:10px}
+  .box{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:14px;white-space:pre-wrap;margin-top:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:16px}
+  .grid img{width:100%;border-radius:8px}
+  .muted{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+  <div class="top"><div class="in">
+    <a class="back" id="navBack" aria-label="Indietro" title="Torna alla home" style="cursor:pointer">←</a>
+    <a class="brand" id="navBrand"><span class="dot"><svg viewBox="0 0 24 24"><path d="M12 15.2A3.2 3.2 0 1 0 12 8.8a3.2 3.2 0 0 0 0 6.4zM9 2l-1.8 2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3.2L15 2H9z"/></svg></span>Photodin</a>
+    <span class="spacer"></span>
+  </div></div>
+
+  <div class="wrap">
+    <h1>Crea le tue foto professionali</h1>
+    <p class="sub">Scegli l'offerta: vai subito al pagamento sicuro. Dopo carichi le tue foto e ricevi i ritratti in circa un'ora.</p>
+
+    <div class="card">
+      <div class="hint" style="background:#eef4ff;border:1px solid #d7e6ff;border-radius:10px;padding:12px 14px;margin-bottom:16px">
+        ✨ Pensiamo noi agli stili: riceverai un set <strong>vario</strong> di foto professionali (corporate, ufficio, studio, LinkedIn e altri).
+      </div>
+
+      <div class="plans" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="plan" data-pkg="standard">
+          <div class="nm">Standard</div>
+          <div class="pr">€19,90</div>
+          <div class="ds">30 foto · risoluzione standard · entro 2 ore</div>
+          <button class="btn b-primary buy" data-pkg="standard" style="margin-top:12px;font-size:15px;padding:11px">Scegli Standard</button>
+        </div>
+        <div class="plan" data-pkg="pro">
+          <div class="nm">Pro</div>
+          <div class="pr">€34,90</div>
+          <div class="ds">100 foto · alta risoluzione + ritocco · entro 1 ora</div>
+          <button class="btn b-primary buy" data-pkg="pro" style="margin-top:12px;font-size:15px;padding:11px">Scegli Pro</button>
+        </div>
+        <div class="plan" data-pkg="studio">
+          <div class="nm">Studio</div>
+          <div class="pr">€49,90</div>
+          <div class="ds">120 foto in 4K · figura intera · priorità</div>
+          <button class="btn b-primary buy" data-pkg="studio" style="margin-top:12px;font-size:15px;padding:11px">Scegli Studio</button>
+        </div>
+      </div>
+
+      <p class="muted" style="margin-top:16px;text-align:center">
+        Pagamento sicuro con Stripe (carta, Apple Pay, Google Pay). L'email te la chiede Stripe.<br>
+        Continuando accetti i <a href="/termini.html" target="_blank" style="color:var(--accent)">Termini</a> e la <a href="/privacy.html" target="_blank" style="color:var(--accent)">Privacy</a>.
+      </p>
+    </div>
+
+    <div id="out" class="box" style="display:none"></div>
+  </div>
+
+<script src="/app.js"></script>
+</body>
+</html>

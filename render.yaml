@@ -1,0 +1,52 @@
+# Render Blueprint per photodin.
+# PROVA gratis: piano free, training simulato (TEST_MODE=1), nessun costo.
+# Per i DATI PERMANENTI vedi le note in fondo (piano starter + disco).
+services:
+  - type: web
+    name: photodin
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      # In produzione disattiva il pagamento-finto (dev-pay). Lascialo così.
+      - key: NODE_ENV
+        value: production
+      # MODALITÀ PROVA: training del LoRA SIMULATO (nessun costo fal).
+      # Metti "0" per il training VERO su fal (richiede FAL_KEY).
+      - key: TEST_MODE
+        value: "1"
+      - key: TRUST_PROXY
+        value: "1"
+      # Render genera un segreto casuale all'avvio.
+      - key: CALLBACK_SECRET
+        generateValue: true
+      # Questi si impostano nel dashboard (Environment), NON nel repo:
+      - key: PUBLIC_BASE_URL      # es. https://photodin.onrender.com (dopo il 1° deploy)
+        sync: false
+      - key: ADMIN_PASSWORD       # password per entrare in /admin
+        sync: false
+      - key: STRIPE_SECRET_KEY    # sk_test_… per la prova
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: FAL_KEY              # solo per il training VERO (togli TEST_MODE)
+        sync: false
+      - key: BREVO_API_KEY        # email di consegna (opzionale per la prova)
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: ADMIN_EMAIL          # avvisi (LoRA pronto, ordini bloccati)
+        sync: false
+
+# ============================================================
+# DATI PERMANENTI (quando passi a pagamento):
+# 1) cambia  plan: starter
+# 2) aggiungi sotto al servizio (stessa indentazione di envVars):
+#      disk:
+#        name: photodin-data
+#        mountPath: /var/data
+#        sizeGB: 1
+# 3) aggiungi tra le envVars:  - key: DATA_DIR  value: /var/data
+# ============================================================
